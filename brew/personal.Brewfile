@@ -1,3 +1,4 @@
+cask "claude"
 cask "netnewswire"
 cask "whatsapp"
 cask "telegram"

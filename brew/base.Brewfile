@@ -13,7 +13,6 @@ tap "rnaudi/tap"
 brew "rnaudi/tap/gh-log", trusted: true
 
 # Development Tools
-cask "claude-code@latest"
 cask "codex"
 
 cask "ghostty"

@@ -41,7 +41,7 @@ Shell, editor, and app setup for my Apple Silicon Macs. Homebrew installs packag
 | Add an app | Add its cask token to the appropriate Brewfile, then run `brew-sync`. Spotify and Todoist are shared. Messaging apps such as WhatsApp and Telegram belong in the personal list. |
 | Change a preference | Edit its file under `home/`. Stow links files individually, so app settings changes can also appear in `git diff`. |
 
-Safari updates through macOS. The shared `chatgpt` cask installs the unified desktop app. The separate `codex` cask supplies the terminal CLI. Rex is installed by the shared list. Its login shells select a project's Node version when nvm is installed and the project has a `.nvmrc`.
+Safari updates through macOS. The personal profile adds Claude Desktop. The shared `chatgpt` cask installs the unified ChatGPT desktop app with Codex. Both use the current Homebrew cask releases. The separate `codex` cask supplies the terminal CLI. Rex is installed by the shared list. Its login shells select a project's Node version when nvm is installed and the project has a `.nvmrc`.
 
 ## Local settings
 
