@@ -1,6 +1,10 @@
 root = File.dirname(File.realpath(__FILE__))
 lists = ["brew/base.Brewfile"]
-lists << "work/Brewfile" if File.file?(File.join(root, ".local/work-enabled"))
+personal = File.file?(File.join(root, ".local/personal-enabled"))
+work = File.file?(File.join(root, ".local/work-enabled"))
+raise "Select only one machine profile in .local/" if personal && work
+lists << "brew/personal.Brewfile" if personal
+lists << "work/Brewfile" if work
 
 lists.each do |relative|
   path = File.join(root, relative)

@@ -7,6 +7,8 @@ With Xcode Command Line Tools and Homebrew installed, run:
 ```sh
 git clone https://github.com/arnauio/dotfiles-public.git ~/dotfiles
 cd ~/dotfiles
+# On your personal Mac, enable personal apps first:
+# mkdir -p .local && touch .local/personal-enabled
 /opt/homebrew/bin/brew bundle install --no-upgrade --file=Brewfile
 ./scripts/bootstrap.sh
 ```
@@ -17,4 +19,4 @@ Put machine-specific shell settings in ~/.zshrc.local and SSH hosts in ~/.ssh/co
 
 Run `brew-sync` to install and upgrade packages. Use `brew-sync --cleanup` to also remove unlisted packages. To include private packages, put them in work/Brewfile and create .local/work-enabled in this checkout.
 
-Install Rex separately if you use it. Rex login shells select a project's Node version when nvm is installed and the project has a .nvmrc.
+Rex login shells select a project's Node version when nvm is installed and the project has a .nvmrc.

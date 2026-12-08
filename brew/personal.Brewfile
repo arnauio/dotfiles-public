@@ -1,0 +1,6 @@
+cask "netnewswire"
+cask "whatsapp"
+cask "telegram"
+cask "transmission"
+cask "the-unarchiver"
+cask "cloudflare-warp"

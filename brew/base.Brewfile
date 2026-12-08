@@ -2,17 +2,21 @@
 brew "rustup"
 brew "deno"
 
+# Shared apps
+cask "spotify"
+cask "todoist-app"
+cask "rex-app"
+cask "chatgpt"
+
 # Personal
 tap "rnaudi/tap"
 brew "rnaudi/tap/gh-log", trusted: true
 
 # Development Tools
-cask "claude"
 cask "claude-code@latest"
 cask "codex"
 
 cask "ghostty"
-cask "zed"
 brew "delve"
 brew "gopls"
 brew "hugo"
@@ -20,7 +24,6 @@ brew "neovim"
 brew "xcodes"
 
 # Container Tools
-cask "docker-desktop"
 brew "docker-compose"
 
 # SVC

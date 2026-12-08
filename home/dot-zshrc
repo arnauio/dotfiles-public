@@ -45,7 +45,10 @@ fi
 setopt AUTO_CD
 
 # Editor
-export EDITOR='zed --wait'
+export EDITOR=nvim
+if (( $+commands[zed] )); then
+  export EDITOR='zed --wait'
+fi
 export VISUAL="$EDITOR"
 
 # Aliases
