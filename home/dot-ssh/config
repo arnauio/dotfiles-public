@@ -1,0 +1,7 @@
+# Hosts and keys live in ~/.ssh/config.local, outside this public repo.
+# Include goes first so it isn't read as part of a Host block.
+Include ~/.ssh/config.local
+
+ServerAliveInterval 60
+ServerAliveCountMax 3
+Compression yes

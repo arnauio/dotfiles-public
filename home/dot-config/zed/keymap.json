@@ -1,0 +1,36 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+  {
+    "context": "vim_mode == normal",
+    "bindings": {
+      "space f s": "workspace::Save",
+      "space f f": "file_finder::Toggle",
+      "space f l": "editor::OpenExcerptsSplit",
+      "space r": [
+        "task::Spawn",
+        {
+          "reveal_target": "dock",
+        },
+      ],
+      "space c a": "editor::ToggleCodeActions",
+      "space c r": "editor::Rename",
+      "space g r": "editor::FindAllReferences",
+      "space g d": "editor::GoToDefinition",
+      "space g D": "editor::GoToDefinitionSplit",
+      "space l": "outline::Toggle",
+      "space L": "project_symbols::Toggle",
+    },
+  },
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      // "j k": "vim::NormalBefore"
+    },
+  },
+]

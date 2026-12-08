@@ -1,0 +1,48 @@
+{
+  "agent_servers": {
+    "claude-acp": {
+      "default_config_options": {
+        "mode": "auto",
+        "model": "opus"
+      },
+      "type": "registry"
+    }
+  },
+  "diff_view_style": "split",
+  "terminal": {
+    "font_family": ".ZedMono",
+  },
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)",
+  },
+  "theme": {
+    "mode": "light",
+    "light": "Sumi Light",
+    "dark": "One Dark",
+  },
+  "cli_default_open_behavior": "new_window",
+  "disable_ai": false,
+  "vim_mode": true,
+  "vim": {
+    "toggle_relative_line_numbers": true,
+  },
+  "git_panel": {
+    "tree_view": false,
+    "button": false,
+  },
+  "collaboration_panel": {
+    "button": false,
+  },
+  "project_panel": {
+    "dock": "left",
+  },
+  "format_on_save": "on",
+  "diagnostics": {
+    "inline": {
+      "enabled": true,
+    },
+  },
+  "soft_wrap": "bounded",
+}

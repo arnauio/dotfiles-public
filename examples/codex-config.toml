@@ -1,0 +1,5 @@
+model_reasoning_effort = "medium"
+plan_mode_reasoning_effort = "high"
+
+[tui]
+status_line = ["model-with-reasoning", "current-dir", "context-remaining", "five-hour-limit", "weekly-limit"]

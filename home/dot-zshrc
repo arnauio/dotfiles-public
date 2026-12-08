@@ -1,0 +1,108 @@
+# History
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+setopt SHARE_HISTORY
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_REDUCE_BLANKS
+setopt HIST_IGNORE_SPACE
+
+# Homebrew
+typeset -U path fpath
+if (( $+commands[brew] )); then
+  HOMEBREW_PREFIX="$(brew --prefix)"
+elif [[ -d /opt/homebrew ]]; then
+  HOMEBREW_PREFIX=/opt/homebrew
+elif [[ -d /usr/local ]]; then
+  HOMEBREW_PREFIX=/usr/local
+fi
+
+# Prepend Homebrew so its tools beat system versions (/usr/bin/git etc.).
+# macOS path_helper appends /opt/homebrew/bin last; .zshrc runs after it.
+if [[ -n "${HOMEBREW_PREFIX:-}" ]]; then
+  export PATH="$HOMEBREW_PREFIX/bin:$HOMEBREW_PREFIX/sbin:$PATH"
+  fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
+fi
+
+# Homebrew supplies completions, including jj; compinit refreshes its own cache.
+autoload -Uz compinit
+compinit -d "${ZDOTDIR:-$HOME}/.zcompdump"
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
+# fzf
+if (( $+commands[fzf] )); then
+  source <(fzf --zsh)
+fi
+
+# Plugins (via Homebrew)
+if [[ -n "${HOMEBREW_PREFIX:-}" ]]; then
+  [[ -r "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] && source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+  [[ -r "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+fi
+
+# Options
+setopt AUTO_CD
+
+# Editor
+export EDITOR='zed --wait'
+export VISUAL="$EDITOR"
+
+# Aliases
+alias vi=nvim
+alias vim=nvim
+alias bat="bat --style=plain"
+alias dev='cd ~/dev'
+alias dotfiles='cd ~/dotfiles'
+alias home='cd ~'
+alias ..='cd ..'
+alias -- -='cd -'
+
+# Functions
+function dockerm() {
+  docker stop "$1" && docker rm "$1"
+}
+
+function brew-sync() {
+  local brewfile="${BREWFILE:-$HOME/.Brewfile}"
+
+  if (( $# > 1 )) || [[ -n "${1:-}" && "$1" != --cleanup ]]; then
+    print -u2 "usage: brew-sync [--cleanup]"
+    return 2
+  fi
+  brew update &&
+  HOMEBREW_NO_AUTO_UPDATE=1 brew bundle install --no-upgrade --file="$brewfile" &&
+  { [[ "${1:-}" != --cleanup ]] || HOMEBREW_NO_AUTO_UPDATE=1 brew bundle cleanup --force --no-npm --file="$brewfile"; } &&
+  brew upgrade
+}
+
+function t {
+  pushd $(mktemp -d /tmp/$1.XXXX)
+}
+
+# Prompt with jj info
+function _jj_prompt() {
+  jj log -r @ --no-graph --ignore-working-copy -T 'concat(change_id.shortest(), if(bookmarks, " " ++ bookmarks.join(" ")))' 2>/dev/null
+}
+
+autoload -Uz colors && colors
+setopt prompt_subst
+PROMPT='%F{cyan}➜%f  %F{yellow}%1~%f %F{magenta}$(_jj_prompt)%f %(?.%F{green}.%F{red})%#%f '
+
+# bun completions
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
+# pnpm
+export PNPM_HOME="$HOME/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
+
+[[ ! -r "$HOME/.zshrc.local" ]] || source "$HOME/.zshrc.local"
+
+# Load project environments after runtime PATH initialization.
+if (( $+commands[direnv] )); then
+  eval "$(direnv hook zsh)"
+fi

@@ -1,0 +1,7 @@
+# Select the project's Node version in Rex login shells, including rex run.
+if [[ -n "${REX_SESSION:-}" && -s "${NVM_DIR:-$HOME/.nvm}/nvm.sh" ]]; then
+    source "${NVM_DIR:-$HOME/.nvm}/nvm.sh" --no-use
+    if [[ -n "$(nvm_find_nvmrc)" ]]; then
+        nvm use --silent || printf '%s\n' 'Rex could not select the Node version in .nvmrc. Run nvm install in this project.' >&2
+    fi
+fi
