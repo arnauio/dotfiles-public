@@ -1,22 +1,48 @@
 # Dotfiles
 
-My Apple Silicon Mac setup for zsh, Git, jj, Neovim, Zed, and Homebrew.
+Shell, editor, and app setup for my Apple Silicon Macs. Homebrew installs packages and GNU Stow links the files in `home/` into your home directory.
 
-With Xcode Command Line Tools and Homebrew installed, run:
+## First-time setup
 
-```sh
-git clone https://github.com/arnauio/dotfiles-public.git ~/dotfiles
-cd ~/dotfiles
-# On your personal Mac, enable personal apps first:
-# mkdir -p .local && touch .local/personal-enabled
-/opt/homebrew/bin/brew bundle install --no-upgrade --file=Brewfile
-./scripts/bootstrap.sh
-```
+1. On a new Mac, run `xcode-select --install` and finish the installer. Install Homebrew using the [Homebrew installation instructions](https://brew.sh/).
+2. Clone the repo and enter it.
 
-Open a new terminal to load the shell settings. Stow links each file into your home directory. If it reports a conflict, review the existing file before moving it aside and rerunning bootstrap.
+   ```sh
+   git clone https://github.com/arnauio/dotfiles-public.git ~/dotfiles
+   cd ~/dotfiles
+   ```
 
-Put machine-specific shell settings in ~/.zshrc.local and SSH hosts in ~/.ssh/config.local. Set your Git identity in ~/.config/git/config and your jj identity in ~/.config/jj/conf.d/user.toml. The optional Codex starter settings are in examples/codex-config.toml.
+3. Choose the apps for this Mac. Run the command in **one** row. The choice persists in the ignored `.local/` directory.
 
-Run `brew-sync` to install and upgrade packages. Use `brew-sync --cleanup` to also remove unlisted packages. To include private packages, put them in work/Brewfile and create .local/work-enabled in this checkout.
+   | Mac | Command in the clone | Packages |
+   | --- | --- | --- |
+   | Personal | `mkdir -p .local && touch .local/personal-enabled` | Shared tools plus `brew/personal.Brewfile` |
+   | Work | Restore your private `work/Brewfile`, then run `mkdir -p .local && touch .local/work-enabled` | Shared tools plus the private work list |
+   | Shared tools only | Skip this step | `brew/base.Brewfile` |
 
-Rex login shells select a project's Node version when nvm is installed and the project has a .nvmrc.
+4. Install the selected packages, then link the dotfiles.
+
+   ```sh
+   /opt/homebrew/bin/brew bundle install --no-upgrade --file=Brewfile
+   ./scripts/bootstrap.sh
+   ```
+
+   If an existing config conflicts, compare it with the file in `home/`, save the settings you want to keep, move the conflicting file aside, and rerun bootstrap.
+
+5. Open a new terminal. From the clone, run `brew bundle check --file=Brewfile` to verify packages and `test ~/.zshrc -ef home/dot-zshrc && echo linked` to verify the shell config.
+
+## Daily maintenance
+
+| Task | From the clone |
+| --- | --- |
+| Get the latest setup | Check `git status --short`, then `git pull --ff-only` on a clean checkout. Rerun bootstrap when the set of linked files changes. |
+| Update apps and tools | Run `brew-sync`. It installs missing entries and upgrades installed packages. |
+| Remove unlisted packages | Preview with `brew bundle cleanup --no-npm --file=Brewfile`. After reviewing the list, `brew-sync --cleanup` applies cleanup during the sync. |
+| Add an app | Add its cask token to the appropriate Brewfile, then run `brew-sync`. Spotify and Todoist are shared. Messaging apps such as WhatsApp and Telegram belong in the personal list. |
+| Change a preference | Edit its file under `home/`. Stow links files individually, so app settings changes can also appear in `git diff`. |
+
+Safari updates through macOS. The shared `chatgpt` cask installs the unified desktop app. The separate `codex` cask supplies the terminal CLI. Rex is installed by the shared list. Its login shells select a project's Node version when nvm is installed and the project has a `.nvmrc`.
+
+## Local settings
+
+Use `~/.zshrc.local` for machine-specific shell settings, `~/.ssh/config.local` for SSH hosts, `~/.config/git/config` for Git identity, and `~/.config/jj/conf.d/user.toml` for jj identity. SSH keys and app sign-ins are configured per Mac. For Codex preferences, copy the settings you want from [the starter config](examples/codex-config.toml) into your local config.
