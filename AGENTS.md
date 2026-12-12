@@ -7,4 +7,4 @@ Use the [README](README.md) for first-time installation, profile selection, and 
 - Keep credentials, private work settings, live Codex config, and machine profile markers outside public commits. Review `git diff --cached` before pushing.
 - Verify package changes with `brew bundle list --file=Brewfile` for each affected profile. Use a temporary checkout for other profiles so the current Mac keeps its selection.
 - Check shell edits with `zsh -n home/dot-zshrc` or `bash -n scripts/bootstrap.sh` as applicable. Test linking against a temporary home after installing Stow. Run bootstrap twice to check that it can be repeated.
-- Run package cleanup only when requested. Use the README preview command to see which packages it would remove.
+- Run package cleanup only when requested. Keep `dotfiles-sync` as the everyday command and require interactive confirmation for `--cleanup`.

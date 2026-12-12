@@ -35,10 +35,10 @@ Shell, editor, and app setup for my Apple Silicon Macs. Homebrew installs packag
 
 | Task | From the clone |
 | --- | --- |
-| Get the latest setup | Check `git status --short`, then `git pull --ff-only` on a clean checkout. Rerun bootstrap when the set of linked files changes. |
-| Update apps and tools | Run `brew-sync`. It installs missing entries and upgrades installed packages. |
-| Remove unlisted packages | Preview with `brew bundle cleanup --no-npm --file=Brewfile`. After reviewing the list, `brew-sync --cleanup` applies cleanup during the sync. |
-| Add an app | Add its cask token to the appropriate Brewfile, then run `brew-sync`. Spotify and Todoist are shared. Messaging apps such as WhatsApp and Telegram belong in the personal list. |
+| Get the latest setup | Check `git status --short`, then `git pull --ff-only` on a clean checkout. Open a new terminal after shell changes and run `dotfiles-sync`. |
+| Update apps and tools | Run `dotfiles-sync`. It installs missing entries, upgrades installed packages and restows home files. It does not pull changes. |
+| Remove unlisted packages | Run `dotfiles-sync --cleanup` to review and confirm Homebrew removals after syncing. |
+| Add an app | Add its cask token to the appropriate Brewfile, then run `dotfiles-sync`. Spotify and Todoist are shared. Messaging apps such as WhatsApp and Telegram belong in the personal list. |
 | Change a preference | Edit its file under `home/`. Stow links files individually, so app settings changes can also appear in `git diff`. |
 
 Safari updates through macOS. The personal profile adds Claude Desktop. The shared `chatgpt` cask installs the unified ChatGPT desktop app with Codex. Both use the current Homebrew cask releases. The separate `codex` cask supplies the terminal CLI. Rex is installed by the shared list. Its login shells select a project's Node version when nvm is installed and the project has a `.nvmrc`.

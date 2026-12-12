@@ -66,17 +66,9 @@ function dockerm() {
   docker stop "$1" && docker rm "$1"
 }
 
-function brew-sync() {
-  local brewfile="${BREWFILE:-$HOME/.Brewfile}"
-
-  if (( $# > 1 )) || [[ -n "${1:-}" && "$1" != --cleanup ]]; then
-    print -u2 "usage: brew-sync [--cleanup]"
-    return 2
-  fi
-  brew update &&
-  HOMEBREW_NO_AUTO_UPDATE=1 brew bundle install --no-upgrade --file="$brewfile" &&
-  { [[ "${1:-}" != --cleanup ]] || HOMEBREW_NO_AUTO_UPDATE=1 brew bundle cleanup --force --no-npm --file="$brewfile"; } &&
-  brew upgrade
+function dotfiles-sync() {
+  local config="$HOME/.zshrc"
+  "${config:A:h:h}/scripts/sync.sh" "$@"
 }
 
 function t {
