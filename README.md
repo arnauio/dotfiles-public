@@ -4,15 +4,14 @@ Shell, editor, and app setup for my Apple Silicon Macs. Homebrew installs packag
 
 ## First-time setup
 
-1. On a new Mac, run `xcode-select --install` and finish the installer. Install Homebrew using the [Homebrew installation instructions](https://brew.sh/).
-2. Clone the repo and enter it.
+1. Clone the repo and enter it. On a new Mac, `git` first offers to install the Xcode Command Line Tools: accept, then run the clone again.
 
    ```sh
    git clone https://github.com/arnauio/dotfiles-public.git ~/dotfiles
    cd ~/dotfiles
    ```
 
-3. Choose the apps for this Mac. Run the command in **one** row. The choice persists in the ignored `.local/` directory.
+2. Choose the apps for this Mac. Run the command in **one** row. The choice persists in the ignored `.local/` directory.
 
    | Mac | Command in the clone | Packages |
    | --- | --- | --- |
@@ -20,16 +19,15 @@ Shell, editor, and app setup for my Apple Silicon Macs. Homebrew installs packag
    | Work | Restore your private `work/Brewfile`, then run `mkdir -p .local && touch .local/work-enabled` | Shared tools plus the private work list |
    | Shared tools only | Skip this step | `brew/base.Brewfile` |
 
-4. Install the selected packages, then link the dotfiles.
+3. Run the sync script once from the clone. It installs Homebrew if it is missing, installs the selected packages, links the files in `home/` and checks every link. It asks for your password when Homebrew needs it.
 
    ```sh
-   /opt/homebrew/bin/brew bundle install --no-upgrade --file=Brewfile
-   ./scripts/bootstrap.sh
+   ./scripts/sync.sh
    ```
 
-   If an existing config conflicts, compare it with the file in `home/`, save the settings you want to keep, move the conflicting file aside, and rerun bootstrap.
+   If an existing config conflicts, compare it with the file in `home/`, save the settings you want to keep, move the conflicting file aside, and rerun it.
 
-5. Open a new terminal. From the clone, run `brew bundle check --file=Brewfile` to verify packages and `test ~/.zshrc -ef home/dot-zshrc && echo linked` to verify the shell config.
+4. Open a new terminal. From now on, `dotfiles-sync` runs the same script from any directory.
 
 ## Daily maintenance
 
