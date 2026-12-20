@@ -78,6 +78,35 @@ function link_home() {
   stow --restow "${stow_args[@]}" home
 }
 
+function link_skills() {
+  local -r source="${1:?skills directory required}"
+  local target manifest dir link
+  for target in "$HOME/.claude/skills" "$HOME/.codex/skills"; do
+    [[ "$target" -ef "$source" ]] && continue
+    [[ ! -L "$target" ]] || die "$target links to another directory. Check it before syncing."
+    mkdir -p "$target"
+    for manifest in "$source"/*/SKILL.md; do
+      [[ -f "$manifest" ]] || continue
+      dir="${manifest%/SKILL.md}"
+      link="$target/${dir##*/}"
+      [[ -L "$link" && "$link" -ef "$dir" ]] && continue
+      if [[ -e "$link" || -L "$link" ]]; then
+        die "$link already exists. Compare it with $dir before syncing."
+      fi
+      ln -s "$dir" "$link"
+      [[ "$link" -ef "$dir" ]] || die "$link should link to $dir"
+    done
+    # Prune only links created for this checkout, never other installers' skills.
+    for link in "$target"/*; do
+      [[ -L "$link" ]] || continue
+      dir="$source/${link##*/}"
+      if [[ ! -f "$dir/SKILL.md" && "$(readlink "$link")" == "$dir" ]]; then
+        unlink "$link"
+      fi
+    done
+  done
+}
+
 function verify_links() {
   local -r prefix='/dot-' replacement='/.'
   local source relative target
@@ -101,6 +130,7 @@ function main() {
   sync_packages
   link_home
   verify_links
+  link_skills "$REPO_ROOT/skills"
   if [[ "${1:-}" == --cleanup ]]; then
     HOMEBREW_NO_AUTO_UPDATE=1 brew bundle cleanup --no-npm --file="$BREWFILE_LINK"
   fi

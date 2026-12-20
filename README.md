@@ -19,7 +19,7 @@ Shell, editor, and app setup for my Apple Silicon Macs. Homebrew installs packag
    | Work | Restore your private `work/Brewfile`, then run `mkdir -p .local && touch .local/work-enabled` | Shared tools plus the private work list |
    | Shared tools only | Skip this step | `brew/base.Brewfile` |
 
-3. Run the sync script once from the clone. It installs Homebrew if it is missing, installs the selected packages, links the files in `home/` and checks every link. It asks for your password when Homebrew needs it.
+3. Run the sync script once from the clone. It installs Homebrew if it is missing, installs the selected packages, links the files in `home/` and the shared skills for Claude Code and Codex, then checks the links. It asks for your password when Homebrew needs it.
 
    ```sh
    ./scripts/sync.sh
@@ -40,6 +40,17 @@ Shell, editor, and app setup for my Apple Silicon Macs. Homebrew installs packag
 | Change a preference | Edit its file under `home/`. Stow links files individually, so app settings changes can also appear in `git diff`. |
 
 Safari updates through macOS. The personal profile adds Claude Desktop. The shared `chatgpt` cask installs the unified ChatGPT desktop app with Codex. Both use the current Homebrew cask releases. The separate `codex` cask supplies the terminal CLI. Rex is installed by the shared list. Its login shells select a project's Node version when nvm is installed and the project has a `.nvmrc`.
+
+## Claude Code and Codex skills
+
+The [shared skills](skills/) ship with this clone. Run `dotfiles-sync` after
+pulling changes or adding, renaming or removing a skill. It links each
+`skills/<name>/` containing a `SKILL.md` into both `~/.claude/skills/` and
+`~/.codex/skills/`. Edits to linked files take effect without copying them.
+No private checkout is needed.
+
+Sync leaves third-party skills and Codex’s `.system` alone. If a name is
+already taken, compare the two copies and resolve the conflict before retrying.
 
 ## Local settings
 

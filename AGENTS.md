@@ -9,3 +9,15 @@ Use the [README](README.md) for first-time installation, profile selection, and 
 - Keep `scripts/sync.sh` as the only setup script: it handles a new Mac and every later sync, and `dotfiles-sync` calls it. It must run under macOS's `/bin/bash` 3.2, since the first run comes before Homebrew.
 - Check shell edits with `zsh -n home/dot-zshrc` or `/bin/bash -n scripts/sync.sh` as applicable. Test linking against a temporary home after installing Stow. Run the sync twice to check that it can be repeated.
 - Run package cleanup only when requested. Keep `dotfiles-sync` as the everyday command and require interactive confirmation for `--cleanup`.
+
+## Shared skills
+
+Keep ordinary files in `skills/<name>/` so a public clone works on its own.
+When a shared skill changes, compare it with the private checkout if available
+and copy reviewed changes both ways, including references and license notices.
+Check renames and removals. Never import a private tree wholesale, private
+examples, credentials, work instructions or synced caches. Review the staged
+diff before publishing. Report any copies still out of date.
+
+Test sync twice in a temporary home. Verify each SKILL.md resolves through
+both agent directories and unrelated skills and Codex’s .system survive.
