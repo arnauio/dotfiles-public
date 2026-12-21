@@ -55,6 +55,9 @@ size of the decision.
 - **Keep behavior observable.** Explain inputs, permissions, state changes,
   results, and failure handling as relevant. Put internal storage/library
   choices in the technical design.
+- **Trace the user's path.** For a new user-facing action, identify where
+  users find it, how they recognize the result, and what they can do after
+  a likely failure. Mark unresolved behavior as open.
 - **Keep it compact.** State concrete behavior in short paragraphs or bullets.
   Use a comparison table when variants differ along the same dimensions;
   don't force a table or repeat shared rules in every column.

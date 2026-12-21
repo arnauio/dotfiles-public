@@ -24,6 +24,7 @@ Framework names need not appear in the output unless useful or requested.
 | Six thinking hats | Consider facts, reactions, caution, benefits, alternatives, and process separately. Which perspective exposes a real missing consideration? |
 | Socratic questioning | What is ambiguous? Which claim lacks evidence or contradicts another? What would change the conclusion? |
 | Theory of constraints | What currently limits progress or throughput? Does the proposal use that constraint well, align other work around it, or credibly relieve it? |
+| Mental models | Change one condition in a worked example. Can a reader predict the result from the stated rules? If two outcomes seem plausible, which missing rule would settle it? |
 | Systems thinking | Who and what else is affected? What dependencies, feedback loops, delayed effects, or downstream consequences matter? |
 | OODA: observe, orient, decide, act | Are the observations sufficient, the interpretation justified, the decision explicit, and the next action and feedback clear? |
 

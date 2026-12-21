@@ -30,6 +30,12 @@ technical, reference, legal, and factual text appropriately neutral. In
 personal prose, preserve real asides, mixed feelings, uncertainty, specificity,
 and uneven rhythm. Don't manufacture those qualities.
 
+Before smoothing an unusual line, say what the edit would improve. If
+[“Onboarding is speed”](https://arnaudiaz.com/writing/user-experience-tool/)
+becomes “Fast onboarding is important,” the writer's
+definition has turned into a general opinion. Keep the original when the
+surrounding paragraph makes its meaning clear.
+
 ## Editing pass
 
 Read the whole passage before changing individual phrases. Focus on patterns

@@ -9,6 +9,19 @@ Write or review technical documentation that helps its intended reader
 understand a system or complete a task. Optimize for the reader's question,
 not a fixed length or a complete handbook every time.
 
+## Where does the question come up?
+
+Start with what the reader is trying to do and what they can see at that
+moment. For a CLI, short help can surface the right command, long help can
+show a worked example, and an error can tell someone how to recover.
+A reader wondering which configuration took effect needs a way to inspect
+the running tool. A list of possible config paths leaves them guessing.
+
+Work within the requested surface. If a procedure is complicated because the
+product hides state or forces users to repeat work, document the current
+behavior accurately. Flag the specific obstacle and a possible product fix
+separately. Don't imply a proposed capability exists.
+
 ## Choose the primary job
 
 Infer the audience, their starting knowledge, and their goal from the request
@@ -67,6 +80,15 @@ when planning a substantial page or reviewing its structure.
 - Preserve useful context, qualifications, links, and the author's voice.
   Shorter is better only when the reader still has what they need.
 
+## Check the reader's path
+
+For getting started, trace the shortest safe path from the stated setup to
+a result the reader can recognize. Where could they get stuck?
+
+For repeat use, pick a likely question and scan only the headings, help
+text, or entry names. Can you find the answer directly? Read that section
+in isolation for missing context, especially conditions for safe use.
+
 ## Review output
 
 Report specific gaps with a location, reader consequence, and concrete fix.
@@ -76,6 +98,9 @@ outside the request.
 
 ## Sources
 
+- [Arnau Díaz: User experience is the tool](https://arnaudiaz.com/writing/user-experience-tool/)
+- [Diátaxis: How-to guides](https://diataxis.fr/how-to-guides/)
+- [Google Technical Writing: Creating sample code](https://developers.google.com/tech-writing/two/sample-code)
 - [Divio documentation system](https://docs.divio.com/documentation-system/)
 - [Jacob Kaplan-Moss: Great documentation](https://jacobian.org/series/great-documentation/)
 - [Redux documentation discussion](https://github.com/reduxjs/redux/issues/3609)

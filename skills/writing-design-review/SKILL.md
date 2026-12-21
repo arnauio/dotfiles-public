@@ -28,6 +28,7 @@ sections in the answer:
 | Problem | Is the current-versus-desired gap concrete, supported, and connected to the proposed work? Are goals checkable and non-goals meaningful? |
 | Decision | Does the approach meet the constraints? Are credible alternatives and real tradeoffs considered, without straw options? |
 | Readability | Can the intended audience follow the mental model, terminology, contracts, and examples? Is important reasoning buried or repeated? |
+| Discoverability | Where would someone first encounter the action? Can they tell what happened and recover if it fails? Which steps exist only because the product hides information? |
 | History | Does the document respect existing decisions and compatibility commitments? Does it explain what changes and what a future maintainer should preserve? |
 | Evidence | Are important claims supported, assumptions labelled, and relevant operational or migration risks examined? Would more research actually change the choice? |
 

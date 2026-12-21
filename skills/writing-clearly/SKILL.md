@@ -36,6 +36,10 @@ this conversation, the files you read, or the names you made up along the
 way. Don't write above what they know, and don't explain what they already
 know.
 
+For text people scan, read the headings and opening lines on their own.
+Put the words people look for early. “Recover a deleted branch” gives
+someone in a hurry more to go on than “What if something goes wrong?”
+
 ## Words
 
 - **No jargon.** Jargon is a word only people with specialist knowledge

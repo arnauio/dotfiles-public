@@ -15,6 +15,9 @@ to continue.
   defer optional branches and deep internals.
 - Use a consistent example with copyable steps and recognizable results.
   Explain where commands run and what placeholders mean.
+- If the example grows across steps, show where each change goes. Check
+  that the code works at each promised checkpoint, including any setup
+  the final version takes for granted.
 - Provide checkpoints and recovery for likely stumbling blocks. End with
   what was built and a useful next step, not an unrelated feature tour.
 - Review by following the sequence from the stated starting point. Look for
@@ -25,6 +28,9 @@ to continue.
 **Promise:** a reader who knows their goal can complete a real task efficiently.
 
 - Name the task and when the instructions apply.
+- When readers face a choice, give the condition that selects the tool.
+  For example, “Use `git diff` to see unstaged edits to tracked files.
+  Use `git diff --staged` to review what the next commit would include.”
 - Include only necessary prerequisites and setup; link out for foundational
   learning rather than inserting a tutorial.
 - Order steps by execution. Make branches explicit when environments or
@@ -45,6 +51,9 @@ to continue.
 - Be complete for the declared scope, not for unrelated APIs or internals.
 - Use small examples to resolve ambiguity; don't turn each entry into a
   lesson or repeat what a signature already makes obvious.
+- Distinguish runnable examples from fragments. For a fragment, identify
+  what the caller supplies. Keep essential safety comments in the code so
+  they travel with a copied example.
 - Review against the actual contract. Check that omissions are intentional,
   examples agree with the text, and lookup terminology matches the product.
 
