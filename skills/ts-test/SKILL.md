@@ -1,88 +1,76 @@
 ---
 name: ts-test
-description: >
-  Principles and coding practices for writing TypeScript tests.
-  Use when writing, reviewing, or refactoring tests in a TypeScript codebase.
-  Applies to unit and integration tests. Examples use Jest / Vitest syntax
-  (the matchers are interchangeable — call out the framework only where it differs).
+description: >-
+  Write, review, or refactor TypeScript tests that fail only when behavior
+  breaks: seeded random data over fixtures, parallel-safe tests that tolerate
+  a dirty database, fakes over mocks, and integration tests that also run as
+  acceptance tests. Use when working on unit or integration tests in a
+  TypeScript codebase.
 ---
 
 ## Purpose
 
-Write tests that detect broken observable contracts and explain failures.
-Use the project's runner, entry points, and existing conventions. Keep pure
-logic tests fast; use integration tests for meaningful I/O boundaries.
+A test should fail when behavior breaks, pass when it doesn't, and make the
+failure easy to reproduce. Use the project's runner, helpers and conventions.
+Cover the risk of the change in hand; don't build a new harness for it.
 
-For a small change, add or run tests that cover its risk. Do not redesign the
-test harness, refactor unrelated production code, or broaden checks after the
-relevant tests pass without a concrete reason.
+## Data
 
-## Test shape
-
-Arrange explicit input, call the public API, and assert the promised result.
-Name the subject and case so the failure explains what broke.
+Prefer seeded random data over fixtures. Generate what the test doesn't care
+about, and write out what it does:
 
 ```ts
-import { describe, test, expect } from 'vitest';
-import { parseOrder } from './parseOrder';
-
-describe('parseOrder', () => {
-    test('valid JSON returns the complete order', () => {
-        const order = parseOrder('{"id":"abc","amount":42}');
-        expect(order).toStrictEqual({ id: 'abc', amount: 42 });
-    });
+test('rejects a refund above the amount paid', () => {
+    const order = makeOrder(random, { amount: 42 });
+    expect(() => refund(order, 43)).toThrow(RefundTooLargeError);
 });
 ```
 
-Use the equivalent Jest API in a Jest project. Each test should establish one
-behavior; several assertions can support that same behavior.
+- Draw all random data from one seed. Print it on failure and accept it as
+  input, so a rerun gets the same data. No bare `Math.random()` or unseeded
+  faker.
+- Take expected results from the explicit values or from an invariant. Don't
+  repeat the production logic to compute them.
+- When random data finds a bug, add a test with the failing values written out.
+- Keep a fixture when the exact bytes matter, such as a captured payload or a
+  file format.
 
-## Assertions and data
+## Isolation
 
-- Compare a complete value object with `toStrictEqual` when its complete shape
-  is the contract. Use `toEqual` deliberately when its looser treatment of
-  missing/undefined fields is intended.
-- Use focused assertions when only a field, invariant, or side effect is the
-  contract. Do not couple a balance test to unrelated order metadata.
-- Assert observable behavior rather than private fields or incidental call
-  order. Verify interactions when the interaction itself is promised, such
-  as sending exactly one notification.
-- Keep meaningful inputs and expected values visible. Prefer a small local
-  factory for complex fixtures; shared factories are fine when they do not
-  hide what the test depends on.
-- Reserve `beforeEach` for shared lifecycle or genuinely common setup.
-- Use snapshots selectively for reviewable serialized output, not as a
-  substitute for deciding what behavior matters.
-- Keep type-level tests with the relevant API, using the project's actual
-  type-checking setup. TypeScript types do not validate untrusted runtime data.
+- Tests pass in any order, in parallel, and against a database that already
+  has data. Create the records you need, query only those, and never delete
+  another run's.
+- Make names and keys unique with a per-run ID, not the seed. Otherwise
+  replaying a seed collides with the rows it left last time.
+- Wait for a signal, a promise or the runner's retry assertion, never a sleep.
+  Control time with an injected clock or fake timers, and restore them.
 
-## Collaborators
+## Assertions
 
-Prefer injected fakes for owned I/O boundaries when they let tests assert
-behavior. Reuse a narrow fake; do not build an elaborate parallel implementation
-for a small test.
+- Assert what callers can observe, not private state or call order. Check a
+  call only when the call is the promise, such as sending one email.
+- Compare the whole value with `toStrictEqual` when its shape is the contract.
+  `toEqual` ignores `undefined` fields. Otherwise assert only the field that
+  matters.
+- Use snapshots for serialized output a reviewer will actually read.
 
-Where a fake models important semantics, run the same contract cases against
-the fake and real implementation to detect drift. Follow the project's setup
-and isolation conventions for the real implementation.
+## Fakes and mocks
 
-Use module mocks sparingly for boundaries that cannot reasonably be injected.
-Check that their shape and behavior match the real dependency. Do not change a
-public API solely to avoid one appropriate mock.
+- Inject a small fake at I/O boundaries you own. Use a module mock only where
+  you can't inject.
+- If a fake copies behavior that matters, run the same tests against the fake
+  and the real thing, so they can't drift apart.
 
-## Async and resources
+## Integration tests
 
-- Await completion signals or returned promises. Avoid arbitrary sleeps.
-- Use the runner's retry assertions for genuinely eventual behavior, and fake
-  timers or an injected clock for time-dependent behavior. Restore clocks and
-  mocks after each test.
-- Do not assume an empty database. Isolate test data, use unique identifiers,
-  and query the records created by the test.
-- Close connections and clean up resources owned by the test. A test must not
-  remove another run's data.
-- Distinguish pure tests from tests touching disk, databases, or networks when
-  choosing what to run; do not invent a new tagging scheme just for this skill.
+- Take the URL, credentials and input size from setup, and never check which
+  environment the test is in. The same test can then run as an acceptance or
+  stress test.
+- When a unit and an integration test prove the same thing, keep the
+  integration test if it can also run as an acceptance test. Keep unit tests
+  for edge cases that are cheaper to cover there.
 
-Before finishing, check that the test would fail for the relevant regression,
-does not fail on an unrelated implementation detail, and runs through the
-repository's normal commands.
+## Verify
+
+Break the behavior and check that the test fails for that reason, then restore
+it. Run the tests through the repo's own commands and report the results.
