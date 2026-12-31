@@ -83,7 +83,11 @@ when planning a substantial page or reviewing its structure.
 ## Check the reader's path
 
 For getting started, trace the shortest safe path from the stated setup to
-a result the reader can recognize. Where could they get stuck?
+a result the reader can recognize. Check examples in order from that
+starting state. Look for hidden prerequisites from your own machine,
+such as saved credentials, an existing config file or a running service.
+For a command that changes data, explain how to verify the result and
+what happens if the reader retries after a partial failure.
 
 For repeat use, pick a likely question and scan only the headings, help
 text, or entry names. Can you find the answer directly? Read that section

@@ -47,6 +47,11 @@ modes, not fixed personality types. Don't force all six into the answer.
 - Scale recommendations to the decision. Don't ask a casual announcement to
   become an architecture proposal.
 
+For a disputed decision, state the strongest opposing case in terms its
+advocate could accept. Identify the assumption both options turn on and
+the smallest observation that would change the recommendation. If the
+disagreement is about priorities, name the tradeoff for the decision maker.
+
 ## Return actionable findings
 
 Follow the user's format. Otherwise give a brief assessment, then prioritized

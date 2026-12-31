@@ -19,8 +19,13 @@ needed to assess a material claim. Use the author's stated problem,
 constraints, and audience. If those are unclear, identify the consequential
 gap rather than inventing them.
 
-Apply the relevant lenses; they are questions to investigate, not six required
-sections in the answer:
+When a spec and a design arrive together, trace a difficult acceptance
+case through the design. Look for an observable promise the design can't
+keep or a constraint the spec leaves undecided. Report each gap once,
+at the place where someone can resolve it. For a functional spec alone,
+focus on the behavior a reader could verify.
+
+Choose the questions that matter for this decision. Skip empty lenses.
 
 | Lens | What to check |
 | --- | --- |

@@ -76,6 +76,14 @@ An RFD may briefly restate that problem so it is self-contained.
 - **Design drift.** Name the changes or observations that would make this
   decision worth revisiting.
 
+## Test the choice
+
+Use the hardest case from the spec to compare the recommended design
+with its strongest alternative. For a stateful change, trace a partial
+failure or mixed-version deploy. Identify what must remain true, which
+component enforces it and what evidence would overturn the recommendation.
+If the design changes agreed behavior, surface that decision explicitly.
+
 ## Delivery and history
 
 For a requested artifact, write a Markdown file in the established design
@@ -86,5 +94,5 @@ Use the real status and date; don't imply a proposal is accepted. Preserve
 accepted decision history: follow the repository's amendment/supersession
 convention rather than silently replacing the rationale.
 
-Return the file path, the recommendation, and any material open question.
+Return the file path when applicable, the recommendation, and any material open question.
 Do not invent credentials, production data, benchmarks, or stakeholder approval.

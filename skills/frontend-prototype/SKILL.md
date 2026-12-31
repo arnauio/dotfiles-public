@@ -1,8 +1,8 @@
 ---
 name: frontend-prototype
 description: >-
-  Compare distinct versions of an existing UI surface in a live visual picker.
-  Keep the current implementation as the baseline, derive alternatives from
+  Compare distinct versions of a UI surface in a live visual picker.
+  Use the current UI as a baseline when available. Derive alternatives from
   observed defects or the user's design brief, and compare relevant shared
   states. Report tradeoffs and let the user choose unless that decision was
   delegated. Invoke explicitly with /frontend-prototype.
@@ -16,21 +16,23 @@ metadata:
 
 ## Scope and direction
 
-Read the component, its call sites, and surrounding UI. Establish the primary
+Read the surrounding UI and any existing component and callers. Establish the primary
 task, reachable states, project tokens, and constraints. Reuse existing
 `frontend-norman` or `frontend-review` findings when available; otherwise do
 a quick focused pass. Report real defects without a quota. A purely aesthetic
 request is also valid; do not invent usability problems to justify it.
 
-Default to one surface and three variants including `Current`. Each
+For an existing surface, default to the real `Current` and two alternatives.
+For a new surface, use the existing path to the same outcome if one exists.
+Otherwise show only proposed variants, name the first one for its approach
+and omit the baseline row. Never present an invented UI as shipped. Each
 alternative changes one named dimension, chosen before building: commit
 model, disclosure, control type, density, label-to-control mapping,
 reversibility, or layout. Fewer distinct alternatives are better than padded
 near-duplicates. Respect a user-specified axis or count.
 
 Keep the project's tokens and interaction conventions unless the brief
-redesigns them. Alternatives avoid the habitual patterns in `frontend-design`;
-that is where model defaults creep into variants.
+redesigns them. Use the local `frontend-design` guidance when available.
 
 ## Isolation
 
@@ -38,10 +40,11 @@ Keep prototype code in a dedicated scratch directory or development route.
 Do not change production components, dependencies, or application wiring merely
 to host the experiment.
 
-If needed, add an exact entry to `.git/info/exclude`, preserving existing
-entries and recording what you add; do not edit the tracked `.gitignore`. If
-the harness genuinely needs production wiring, describe the change and get
-approval first, or use a standalone scratch example and disclose its limits.
+Prefer scratch space outside the checkout. If the harness needs a local
+exclude, check the repository's rules first. A linked worktree may share
+its exclude file. Preserve existing entries and record your own. If the
+harness needs production wiring, get approval first or use a standalone
+example and disclose its limits.
 
 `Current` uses the real component unmodified. Alternative copies may diverge;
 production code must not import them. Use fixtures or sandboxed adapters so
@@ -90,10 +93,11 @@ alone.
 
 ## Integrate and clean up
 
-Choosing a favorite does not by itself authorize changing production. If the
-user asks to apply it, proceed without another confirmation; otherwise outline
-the integration and ask. Preserve real behavior the prototype may have
-omitted: permissions, errors, analytics, i18n, and existing tests. Then review
+If the overall request includes implementation, apply the user's chosen
+variant within that scope without asking again. For a comparison alone,
+return the choice and integration notes. Preserve real behavior the
+prototype may have omitted, including permissions, errors, analytics,
+i18n and existing tests. Then review
 and test the affected production behavior, including the relevant
 `frontend-review` checks, without starting a whole-app audit.
 
@@ -104,7 +108,7 @@ Never delete the only copy of the chosen implementation.
 ## Invocation variants
 
 - `<target>`: baseline plus alternatives, then comparison and choice.
-- `<target> x5`: five variants including the baseline.
+- `<target> x5`: five variants including the baseline if available.
 - `<target> --axis <name>`: vary the named dimension.
 - `riff <variant>`: reuse the harness and explore that direction.
 - `states <target>`: baseline only across the state matrix.

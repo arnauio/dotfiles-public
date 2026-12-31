@@ -60,5 +60,8 @@ effect and the smallest model change:
 - **Costly:** it works, but with extra verbs, names or places to learn.
 - **Minor:** asymmetries on optional paths. Report only when asked or few.
 
+For a spec handoff, separate the shipped model from proposed changes.
+Give one real example where the distinction affects what a user can do.
+
 Skip empty groups. End with open questions: the decisions the model can't
 make on its own.

@@ -33,8 +33,9 @@ the state cycler and the replay button:
 </nav>
 ```
 
-Variant 1 is always named `Current` and always renders the real component
-unmodified. In a framework, keep the class names and structure; only the
+When a current surface exists, put `Current` first and render it unmodified.
+For a new surface without a baseline, use the first proposal's name in the
+button and variant list. In a framework, keep the class names and structure; only the
 rendering syntax changes.
 
 ## Styles
@@ -209,7 +210,7 @@ behaviour but express it idiomatically — component state instead of
 refs plus a layout effect for the highlight measurement.
 
 ```js
-// variants: [{ name, render(stateKey) -> HTML string }]  — variants[0] is Current
+// variants: [{ name, render(stateKey) -> HTML string }]  — put Current first when available
 // states:   [{ key, label }]                             — states[0] is the default
 const stage = document.getElementById('stage');
 const picker = document.querySelector('.proto-picker');

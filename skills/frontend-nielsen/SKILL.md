@@ -151,6 +151,10 @@ Each finding gives the heuristic's name, the user-visible consequence,
 `file:line` or the rendered state, and the smallest fix. A defect repeated
 across screens is one finding with every location.
 
+If a problem needs a deeper trace, hand off the user's goal, starting
+screen, triggering action and observed result. Reuse the evidence already
+collected across screens.
+
 End with coverage: screens and states checked, what could not be verified,
 and flows worth a `/frontend-norman` trace. Skip empty groups. No list of
 what passed, no praise. Follow the user's format and depth.

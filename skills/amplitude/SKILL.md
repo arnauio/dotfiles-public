@@ -31,6 +31,14 @@ creates. These practices keep reads correct and writes reversible.
 - **Reading is free, writing is not.** Answer questions with queries alone, and
   save nothing.
 
+## Compare like with like
+
+For a change in a metric, record the counting unit, denominator, cohort,
+filters, timezone and date range. Compare equally complete windows. Check
+for a partial day, a tracking change or a shift in the eligible population
+before attributing a change to product behavior. For rates, show the
+counts behind the percentage. Reuse the same definition for the follow-up.
+
 ## Charts and dashboards
 
 - **Draft before saving.** Query to an unsaved draft, show the numbers and the

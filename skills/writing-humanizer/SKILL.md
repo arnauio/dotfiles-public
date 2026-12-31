@@ -69,6 +69,9 @@ Avoid making clear prose casual merely to appear less polished.
 
 ## Check and return
 
+If the text already sounds natural, keep it. In a short update, preserve
+the difference between a plan, a local test, a merged change and a rollout.
+
 Compare the rewrite against the source for factual additions, omissions,
 changed certainty, and distorted voice. Revise awkward paragraphs around
 their main point instead of swapping a list of suspect words. Keep drafting

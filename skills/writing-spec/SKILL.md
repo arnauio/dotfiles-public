@@ -73,14 +73,22 @@ size of the decision.
   Don't append an unrelated checklist.
 - Use realistic examples without credentials or production-sensitive data.
 
+## Hand off to implementation
+
+For each consequential rule, give a concrete starting state, action and
+observable result. Include the closest case that should behave differently
+when a boundary matters. For example, an editor can restore an archived
+item while a viewer sees it remain archived after a denied request.
+A test or walkthrough should be able to reuse the example unchanged.
+
 ## Delivery
 
-For a requested spec artifact, write a Markdown file in the repository's
-usual location; otherwise use a clear kebab-case filename in the working
-directory. Respect an explicit request for inline text, an outline, or review
-only. Don't overwrite an unrelated document.
+For a requested file, use the repository's usual location or a clear
+kebab-case filename in the working directory. Don't overwrite an unrelated
+document. For an inline decision within another task, give the behavior,
+acceptance criteria and open choices directly. Honor review-only requests.
 
-Return the path and briefly identify the gap addressed, any decision still
+Return the path if applicable and briefly identify the gap addressed, any decision still
 blocking implementation, and whether a technical design is needed, naming
 the choice it must make. Don't add approval gates the user did not request.
 

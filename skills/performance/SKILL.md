@@ -1,98 +1,112 @@
 ---
 name: performance
 description: >-
-  Make a hot path faster or smaller in a measured loop: set a target and a
-  benchmark, profile (a flamegraph for time, a heap profile for memory),
-  change one thing, profile again, keep or revert, repeat. The changes come
-  from data-oriented design: shrink the data you have most of, and process
-  what exists instead of branching on flags. Based on Andrew Kelley's "A
-  Practical Guide to Applying Data-Oriented Design" and Richard Fabian's
-  "Data-Oriented Design". Invoke explicitly with /performance.
+  Reduce latency, CPU, memory or cost. Pick a measurable target, find what
+  limits it, then benchmark one change at a time. Covers I/O, data-oriented
+  design and a live board for longer investigations. Invoke explicitly with
+  /performance.
 disable-model-invocation: true
 metadata:
-  argument-hint: "<target, benchmark, profile or hot path>"
+  argument-hint: "<what feels slow, or a target, benchmark, profile or hot path>"
 ---
 
-Without a number to beat, optimization is guessing. Each round changes one
-thing and keeps it only if the numbers say so.
+Judge each change by what it saves across the whole task. A faster lookup
+may barely change the wait. Lower peak memory can be a win on its own.
 
-## Setup
+## 1. Pick the problem
 
-- **Target:** what gets better (wall time, peak memory, allocations, a hard
-  limit) and by how much. The user's number is the floor.
-- **Benchmark:** one command that runs the hot path on realistic input, the
-  same way every time, in a release build. If there isn't one, build it
-  first; it's the judge.
-- **Baseline:** wall time and peak memory, plus cache misses, instructions
-  and cycles where the platform has counters. Run it a few times to know the
-  noise.
-- **Tests** that pin the behavior, so a faster wrong answer doesn't count.
+For an open question, compare two or three candidates in a short table.
+For a named hot path, assess it directly.
 
-## Loop
+- Who pays the cost, and how often?
+- What share of the task does it account for?
+- What's the most we could save if this part were free? Account for work
+  that overlaps it. If the ceiling is too low, say so and offer a better
+  candidate. Sometimes none is worth doing.
 
-1. **Profile:** a CPU flamegraph for time, a heap or allocation profile for
-   memory. Find the widest frames and the types with the most instances.
-2. **Size the data:** for each numerous type, bytes per element with padding
-   times the count. Start with the type you have the most of.
-3. **Predict** one change and what it should save, before writing it.
-4. **Change** that one thing.
-5. **Measure** with the same benchmark and input. Keep it if it beats the
-   noise and the tests pass; otherwise revert. Report every delta,
-   regressions included.
-6. **Log** the change, prediction, result and verdict, then profile again:
-   the hot spot moves.
+Separate measurements from estimates and unknowns. Agree on the workload,
+the metric and its target (such as p95 latency, peak bytes, allocations or
+cost per request). Keep the user's threshold and any limits on regressions.
 
-Stop at the target, after three rounds in a row with no gain, or when what's
-left is outside the code (I/O, network, a dependency). Say which.
+## 2. Diagnose
 
-## What to change
+- Read the path end to end. Use existing benchmarks and profiles. Query
+  production only for a number the code can't give, and say which one.
+- For latency, list each step, its duration and what it waits on. Mark
+  parallel work and unexplained gaps. Follow the critical path to find what
+  delays completion. See [references/io.md](references/io.md) for I/O.
+- For CPU or memory, use [references/data.md](references/data.md). For
+  cost, count the operations or resources being billed.
 
-Reshape the data before tuning the code, and only where there are many of
-something.
+**Confirm the problem and target before building a benchmark or changing
+code.** If another workflow requires approval, present the diagnosis at
+that gate and resume at step 3 after approval. Otherwise, ask only if the
+user hasn't already specified both.
 
-From Kelley:
+## 3. Establish the baseline
 
-- **Indices, not pointers:** a 32-bit index into an array halves the field,
-  lowers alignment and survives reallocation. Use a distinct handle type
-  where the language has one, since raw indices lose type safety.
-- **Flags out of band:** keep a separate array per state instead of a
-  boolean or state enum in every element. Membership is the flag, the
-  padding goes, and a loop over live items never loads dead ones.
-- **Padding:** order fields largest first, or split them out.
-- **Struct of arrays** when loops read a few fields or padding is wasted.
-  Not when every access reads all fields together.
-- **Sparse fields in a side map** keyed by index, not an optional in every
-  element. Keep it inline when most elements have it.
-- **Encodings, not polymorphism:** a small tag and a fixed payload per
-  element, with variable-size data in a shared extra array the payload
-  points into. Fit the encodings to the real distribution; several tags per
-  kind are fine.
-- **Recompute what's cheap** instead of storing it, such as line and column
-  from an offset.
+Reuse a benchmark or make one command that runs the real code in a release
+build. Use realistic inputs at relevant sizes. Aim for about a minute.
 
-From Fabian:
+- Include all the work. List omissions and assumptions. Simulate only what
+  you can't run and give the source of each simulated delay. Compare with
+  production when available and report any gap.
+- Record the target metric, elapsed time, CPU, peak memory and call count
+  where available. Repeat runs and alternate the order of variants. Keep
+  noisy metrics visible. If the difference is hard to distinguish from
+  noise, run more trials or mark it inconclusive.
+- Pin the expected behavior with tests. For changes to persistence, ordering
+  or concurrency, inject faults in isolation. Verify that the tests catch
+  failures such as a lost write, a skipped step or a stale read.
 
-- **Existence over state:** a row in a table of damaged items, not
-  `if (hurt)` in every update. A state change moves the row.
-- **Normalize:** one fact in one place, keyed by id, with no nulls or arrays
-  in cells and nothing stored that can be derived.
-- **Batch:** the unit of work is a table, not an object. One pass over an
-  array beats per-object calls, virtual dispatch and per-object dirty flags.
-- **Search and sort less:** ask whether you need to at all, and keep search
-  keys apart from their payloads.
-- **Accumulate locally** and merge once, rather than writing shared state
-  inside the loop.
+## 4. Loop
 
-In a garbage-collected language the same rules mean fewer, flatter objects:
-typed or parallel arrays, preallocated slices, no allocation per element in
-the hot loop.
+1. Rank ideas by expected savings, effort and risk. Try the smallest useful
+   one. Predict the change in the target metric against the last kept version.
+2. Before editing, ask why the step exists. Trace callers that depend on the
+   value, order or timing. Explain how the new design preserves those
+   guarantees, including retries, concurrent writes and mixed versions
+   during a deploy where relevant.
+3. Change one thing. Run the same benchmark and tests. Keep it only if the
+   target metric improves beyond noise, regression limits hold and tests
+   pass. Otherwise revert just this round.
+4. Log the prediction, measured change from the last kept version, total
+   change from baseline and verdict. Include regressions and inconclusive
+   results. Profile again after a win.
 
-## Output
+Compare designs under the same assumptions, and test the important ones at
+a second value. Stop at the target, after three rounds in a row with no gain,
+or when the remaining ideas cost more than they give. Say which.
 
-The baseline, one line per round (change, prediction, result, kept or
-reverted), the final numbers against the baseline, and why it stopped or
-what to try next.
+## 5. Verify and report
 
-Sources: Andrew Kelley, "A Practical Guide to Applying Data-Oriented Design",
-Handmade Seattle 2021, and the Zig compiler PRs it describes; Richard Fabian,
-"Data-Oriented Design", dataorienteddesign.com, 2018.
+Run the relevant integration tests. For persistence, ordering or concurrency
+changes, get an independent review of the benchmark and the change. Give
+the reviewer the code without your conclusion. Flag missing checks before
+claiming a verified win.
+
+Report why the problem mattered, before and after in absolute units for the
+whole task, one line per round, what is assumed or untested and what to try
+next.
+
+## Status board
+
+For short tasks, log rounds inline. For longer investigations, keep a JSON
+file in the scratchpad using the example in [scripts/board.py](scripts/board.py).
+Update it after each round. Keep insights short and remove disproved claims.
+
+Use the [Rex guide](../rex/SKILL.md) to identify the session and anchor
+pane. In a background session, never infer them from `REX_BLOCK` or
+`rex whoami`. Without Rex or a known target, run the script once without
+`--watch` and show the result inline.
+
+With explicit IDs and absolute paths, open a pane alongside the work.
+
+```sh
+rex split -s "$session" -b "$anchor" --split=right --ratio 35 --label Performance \
+  --focus=false --json -- python3 "$skill/scripts/board.py" "$data" --watch
+```
+
+Save `.block_ids[0]` as `board`. Check the layout with
+`rex capture -s "$session" -b "$board" --trim`. Close only the board
+pane when done.

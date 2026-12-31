@@ -118,5 +118,9 @@ Group by consequence and order within each group by task sequence:
 - **Accelerator:** affects an optional or expert path. Report these only when
   asked or when there are few.
 
+When comparing a fix, repeat the same task from the same state. Record
+where the original failure occurred and whether the user can now complete
+the action, recognize the outcome and recover if it fails.
+
 Skip empty groups. For a quick review, abbreviate the traces and report only
 the meaningful findings; follow the user's requested format and depth.

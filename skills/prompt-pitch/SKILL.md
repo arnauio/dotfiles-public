@@ -74,13 +74,17 @@ either way.
 Pick one and say why. Don't merge options into a single plan; the good idea
 gets lost among the weak ones. Name what would change the pick.
 
-Then the smallest working thing that shows the pick holds: a branch, a
-script, a failing test that passes. Not a doc. Decide the one thing it must
-show and fake or hardcode the rest. Name what judges it other than the
-model: a test, a reproduction, a benchmark, a before and after a reviewer
-can run.
+Propose the smallest check that could prove the pick wrong. Say what
+result would support it and what would rule it out. Use an existing test,
+reproduction or benchmark when it answers the question. If a prototype
+is needed, name the real interaction it must exercise and what can be
+faked without deciding the result in advance.
 
 ## Output
+
+When this is a decision inside a larger task, give the recommendation,
+the strongest alternative, the evidence and the next check. Stop at that
+decision. For a standalone pitch, return the following.
 
 1. The problem in two lines, and the fix the issue assumed if it differs.
 2. The beliefs, each marked, with how you checked. The ones only a person

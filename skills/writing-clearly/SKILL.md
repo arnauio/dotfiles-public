@@ -14,7 +14,11 @@ doesn't, cut it.
 
 ## Points first
 
-Don't draft until you know where the text ends.
+For a short message, lead with the decision, request or result. Add only
+the context the reader needs to act. Preserve who promised what and how
+certain it is. A suggestion must still read as a suggestion.
+
+For longer pieces, work out where the text ends before drafting.
 
 1. Write down every point you need to make, one line each.
 2. Group the points that belong together.
